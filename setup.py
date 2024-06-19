@@ -12,9 +12,9 @@ setup(
     description="A Python package for data analysis.",
     long_description=readme(),
     long_description_content_type="text/markdown",
-    url="https://github.com/Shashideep83/shark_lib",
-    author="Shashi Deep Dulam",
-    author_email="shashidulam83@gmail.com",
+    url="https://github.com/showrya/shark_lib",
+    author="Showrya Deep Dulam",
+    author_email="dulamshowryadeep@gmail.com",
     license="MIT",
     classifiers=[
         "License :: OSI Approved :: MIT License",
