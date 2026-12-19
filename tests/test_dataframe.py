@@ -46,3 +46,8 @@ def test_csv(tmp_path):
     with pytest.raises(ValueError, match="line 2"):
         read_csv(path)
 
+
+def test_unsigned_dtype():
+    frame = DataFrame({"id": np.array([1], dtype="uint32")})
+    assert frame.dtypes.values.tolist() == [["id", "uint32"]]
+

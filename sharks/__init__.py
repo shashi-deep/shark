@@ -230,7 +230,7 @@ class DataFrame:
         dtypes = []
         for values in self._data.values():
             kind = values.dtype.kind
-            dtype = DTYPE_NAME[kind]
+            dtype = DTYPE_NAME.get(kind, values.dtype.name)
             dtypes.append(dtype)
 
         return DataFrame({'Column Name': col_arr, 'Data Type': np.array(dtypes)})
