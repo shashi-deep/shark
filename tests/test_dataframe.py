@@ -66,3 +66,10 @@ def test_notebook_display_escapes_labels_and_data():
     assert "A&amp;B" in html
     assert html.count("x &lt; y") == 20
     assert "<td>...</td>" in html
+
+
+def test_rename_preserves_columns_on_collision():
+    frame = DataFrame({"x": np.arange(2), "y": np.arange(2)})
+    with pytest.raises(ValueError, match="unique"):
+        frame.rename({"x": "y"})
+    assert frame.columns == ["x", "y"]

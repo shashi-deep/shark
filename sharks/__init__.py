@@ -525,7 +525,10 @@ class DataFrame:
 
         new_data = {}
         for col, values in self._data.items():
-            new_data[columns.get(col, col)] = values
+            name = columns.get(col, col)
+            if name in new_data:
+                raise ValueError('Column names must be unique')
+            new_data[name] = values
         return DataFrame(new_data)
 
     def drop(self, columns):
