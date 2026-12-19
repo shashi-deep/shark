@@ -12,3 +12,9 @@ def test_empty_frame_dimensions():
     frame = DataFrame({})
     assert frame.shape == frame.values.shape == (0, 0)
 
+
+def test_tail_zero():
+    frame = DataFrame({"a": np.arange(3)})
+    assert frame.tail(0).shape == (0, 1)
+    assert frame.tail(2).values.tolist() == [[1], [2]]
+

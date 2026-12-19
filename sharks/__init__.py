@@ -384,7 +384,7 @@ class DataFrame:
         -------
         DataFrame
         """
-        return self[-n:, :]
+        return self[-n:, :] if n else self[:0, :]
 
     #### Aggregation Methods ####
 
