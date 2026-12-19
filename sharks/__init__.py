@@ -178,7 +178,7 @@ class DataFrame:
             return np.empty((0, 0))
         return np.column_stack(tuple(self._data.values()))
 
-    def to_features(self, columns):
+    def to_features(self, columns, *, require_finite=False):
         """Build a numeric feature matrix in the requested column order."""
         if not isinstance(columns, (list, tuple)) or not columns:
             raise ValueError("Provide a nonempty sequence of feature names")
@@ -187,6 +187,8 @@ class DataFrame:
             values = self._data[name]
             if values.dtype.kind not in "biuf":
                 raise TypeError(f"Feature {name!r} must be numeric")
+            if require_finite and not np.isfinite(values).all():
+                raise ValueError(f'Feature {name!r} contains a nonfinite value')
             arrays.append(values)
         return np.column_stack(arrays)
 

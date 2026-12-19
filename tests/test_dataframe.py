@@ -118,3 +118,10 @@ def test_csv_text_stream_stays_open():
     source = StringIO("x,y\n1,3\n")
     assert read_csv(source).values.tolist() == [[1, 3]]
     assert not source.closed
+
+
+def test_finite_feature_validation():
+    frame = DataFrame({"x": np.array([np.inf])})
+    with pytest.raises(ValueError, match="Feature 'x'"):
+        frame.to_features(["x"], require_finite=True)
+    assert np.isinf(frame.to_features(["x"])).all()
