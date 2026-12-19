@@ -58,3 +58,11 @@ def test_feature_matrix():
     with pytest.raises(TypeError, match="tag"):
         frame.to_features(["tag"])
 
+
+
+def test_notebook_display_escapes_labels_and_data():
+    frame = DataFrame({"A&B": np.array(["x < y"] * 21)})
+    html = frame._repr_html_()
+    assert "A&amp;B" in html
+    assert html.count("x &lt; y") == 20
+    assert "<td>...</td>" in html

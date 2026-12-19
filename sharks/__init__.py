@@ -1,3 +1,5 @@
+from html import escape
+
 import numpy as np
 
 __version__ = '0.0.1'
@@ -150,61 +152,20 @@ class DataFrame:
             </tbody>
         </table>
         """
-        html = '<table><thead><tr><th></th>'
-        for col in self.columns:
-            html += f"<th>{col:10}</th>"
-
-        html += '</tr></thead>'
-        html += "<tbody>"
-
-        only_head = False
-        num_head = 10
-        num_tail = 10
-        if len(self) <= 20:
-            only_head = True
-            num_head = len(self)
-
-        for i in range(num_head):
-            html += f'<tr><td><strong>{i}</strong></td>'
-            for col, values in self._data.items():
-                kind = values.dtype.kind
-                if kind == 'f':
-                    html += f'<td>{values[i]:10.3f}</td>'
-                elif kind == 'b':
-                    html += f'<td>{values[i]}</td>'
-                elif kind == 'O':
-                    v = values[i]
-                    if v is None:
-                        v = 'None'
-                    html += f'<td>{v:10}</td>'
-                else:
-                    html += f'<td>{values[i]:10}</td>'
-            html += '</tr>'
-
-        if not only_head:
-            html += '<tr><strong><td>...</td></strong>'
-            for i in range(len(self.columns)):
-                html += '<td>...</td>'
-            html += '</tr>'
-            for i in range(-num_tail, 0):
-                html += f'<tr><td><strong>{len(self) + i}</strong></td>'
-                for col, values in self._data.items():
-                    kind = values.dtype.kind
-                    if kind == 'f':
-                        html += f'<td>{values[i]:10.3f}</td>'
-                    elif kind == 'b':
-                        html += f'<td>{values[i]}</td>'
-                    elif kind == 'O':
-                        v = values[i]
-                        if v is None:
-                            v = 'None'
-                        html += f'<td>{v:10}</td>'
-                    else:
-                        html += f'<td>{values[i]:10}</td>'
-                html += '</tr>'
-
-        html += '</tbody></table>'
-        return html
+        headers = "".join(f"<th>{escape(name)}</th>" for name in self.columns)
+        parts = [f"<table><thead><tr><th></th>{headers}</tr></thead><tbody>"]
+        count = len(self)
+        for i in range(count) if count <= 20 else (*range(10), *range(count - 10, count)):
+            if count > 20 and i == count - 10:
+                parts.append("<tr>" + "<td>...</td>" * (len(self.columns) + 1) + "</tr>")
+            parts.append(f"<tr><td><strong>{i}</strong></td>")
+            for values in self._data.values():
+                value = values[i]
+                text = f"{value:.3f}" if values.dtype.kind == "f" else str(value)
+                parts.append(f"<td>{escape(text)}</td>")
+            parts.append("</tr>")
+        parts.append("</tbody></table>")
+        return "".join(parts)
 
     @property
     def values(self):
