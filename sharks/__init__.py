@@ -66,7 +66,7 @@ class DataFrame:
         -------
         int: the number of rows in the dataframe
         """
-        return len(next(iter(self._data.values())))
+        return len(next(iter(self._data.values()), ()))
 
     @property
     def columns(self):
@@ -213,6 +213,8 @@ class DataFrame:
         -------
         A single 2D NumPy array of the underlying data
         """
+        if not self._data:
+            return np.empty((0, 0))
         return np.column_stack(tuple(self._data.values()))
 
     @property
