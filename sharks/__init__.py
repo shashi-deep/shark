@@ -508,7 +508,8 @@ class DataFrame:
 
             if normalize:
                 raw_counts = raw_counts / raw_counts.sum()
-            df = DataFrame({col: keys, 'count': raw_counts})
+            count_name = 'frequency' if col == 'count' else 'count'
+            df = DataFrame({col: keys, count_name: raw_counts})
             dfs.append(df)
         if len(dfs) == 1:
             return dfs[0]

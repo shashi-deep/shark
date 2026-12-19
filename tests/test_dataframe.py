@@ -94,3 +94,10 @@ def test_encoded_strings_can_be_counted():
 def test_object_missing_values():
     frame = DataFrame({"x": np.array(["ok", np.nan, None], dtype=object)})
     assert frame.isna().values[:, 0].tolist() == [False, True, True]
+
+
+def test_frequency_name_collision():
+    frame = DataFrame({"count": np.array([7, 7, 1])})
+    result = frame.value_counts()
+    assert result.columns == ["count", "frequency"]
+    assert result.values.tolist() == [[7, 2], [1, 1]]
