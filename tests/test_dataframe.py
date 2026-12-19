@@ -18,3 +18,10 @@ def test_tail_zero():
     assert frame.tail(0).shape == (0, 1)
     assert frame.tail(2).values.tolist() == [[1], [2]]
 
+
+def test_copy_isolates_string_columns():
+    frame = DataFrame({"label": np.array(["a", "b"])})
+    clone = frame.copy()
+    frame._data["label"][0] = "updated"
+    assert clone.values[0, 0] == "a"
+

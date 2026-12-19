@@ -653,7 +653,7 @@ class DataFrame:
         -------
         A DataFrame
         """
-        return self._non_agg(np.copy)
+        return DataFrame({name: values.copy() for name, values in self._data.items()})
 
     def _non_agg(self, funcname, kinds='bif', **kwargs):
         """
