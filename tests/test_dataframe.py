@@ -79,3 +79,8 @@ def test_lagged_changes():
     frame = DataFrame({"v": np.array([2, 4, 8])})
     np.testing.assert_allclose(frame.diff().values[:, 0], [np.nan, 2, 4])
     np.testing.assert_allclose(frame.pct_change().values[:, 0], [np.nan, 1, 1])
+
+
+def test_strip_whitespace():
+    frame = DataFrame({"label": np.array(["  A  "])})
+    assert frame.str.strip("label").values.item() == "A"

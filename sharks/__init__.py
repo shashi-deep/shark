@@ -1005,13 +1005,13 @@ class StringMethods:
     def isupper(self, col):
         return self._str_method(str.isupper, col)
 
-    def lstrip(self, col, chars):
+    def lstrip(self, col, chars=None):
         return self._str_method(str.lstrip, col, chars)
 
-    def rstrip(self, col, chars):
+    def rstrip(self, col, chars=None):
         return self._str_method(str.rstrip, col, chars)
 
-    def strip(self, col, chars):
+    def strip(self, col, chars=None):
         return self._str_method(str.strip, col, chars)
 
     def replace(self, col, old, new, count=None):
