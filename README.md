@@ -23,6 +23,24 @@ assert features.shape == (3, 2)
 
 Each row is one observation. The feature list sets the matrix column order. Select numeric columns explicitly and handle missing values before passing the matrix to an estimator. For CSV input, call `sharks.read_csv(path)` and select features in the same way.
 
+## Preparing data for AI-assisted analysis
+
+Our goal is to develop Sharks into a library for AI-assisted analysis of tabular data. The development version currently prepares numeric inputs for a model of your choice.
+
+Read an in-memory dataset, inspect missing values, and check that selected features are finite before handing them to a model:
+
+```python
+from io import StringIO
+from sharks import read_csv
+
+observations = read_csv(StringIO("height,weight\n1.65,62\n1.82,81\n"))
+missing = observations.isna()
+matrix = observations.to_features(["height", "weight"], require_finite=True)
+assert matrix.shape == (2, 2)
+```
+
+The finite-value check raises a `ValueError` naming the first feature containing NaN or infinity. Use the same feature order for training and prediction.
+
 ## DataFrame reference
 ## Objectives
 
