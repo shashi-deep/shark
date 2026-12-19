@@ -259,7 +259,7 @@ class DataFrame:
                                 'selection operator.')
         row_selection = item[0]
         col_selection = item[1]
-        if isinstance(row_selection, int):
+        if isinstance(row_selection, (int, np.integer)):
             row_selection = [row_selection]
         elif isinstance(row_selection, DataFrame):
             if row_selection.shape[1] != 1:
@@ -270,14 +270,14 @@ class DataFrame:
         elif not isinstance(row_selection, (list, slice)):
             raise TypeError('Row selection must be either an int, slice, list, or DataFrame')
 
-        if isinstance(col_selection, int):
+        if isinstance(col_selection, (int, np.integer)):
             col_selection = [self.columns[col_selection]]
         elif isinstance(col_selection, str):
             col_selection = [col_selection]
         elif isinstance(col_selection, list):
             new_col_selction = []
             for col in col_selection:
-                if isinstance(col, int):
+                if isinstance(col, (int, np.integer)):
                     new_col_selction.append(self.columns[col])
                 else:
                     new_col_selction.append(col)

@@ -101,3 +101,8 @@ def test_frequency_name_collision():
     result = frame.value_counts()
     assert result.columns == ["count", "frequency"]
     assert result.values.tolist() == [[7, 2], [1, 1]]
+
+
+def test_numpy_scalar_positions():
+    frame = DataFrame({"x": np.arange(2)})
+    assert frame[np.int64(1), np.int32(0)].values.item() == 1
