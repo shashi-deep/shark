@@ -269,5 +269,3 @@ This method will sort the rows of the DataFrame by one or more columns. Allow th
 ### 35. Reading simple CSVs
 
 The `read_csv` function, will read in simple comma-separated value files (CSVs) and return a DataFrame.
-
-
