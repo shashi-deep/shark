@@ -106,3 +106,8 @@ def test_frequency_name_collision():
 def test_numpy_scalar_positions():
     frame = DataFrame({"x": np.arange(2)})
     assert frame[np.int64(1), np.int32(0)].values.item() == 1
+
+
+def test_reverse_named_slice():
+    frame = DataFrame({name: np.arange(2) for name in "abc"})
+    assert frame[:, "c":"a":-1].columns == ["c", "b", "a"]

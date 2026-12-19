@@ -289,7 +289,8 @@ class DataFrame:
             if isinstance(start, str):
                 start = self.columns.index(col_selection.start)
             if isinstance(stop, str):
-                stop = self.columns.index(col_selection.stop) + 1
+                end = self.columns.index(col_selection.stop)
+                stop = end + 1 if step is None or step > 0 else (end - 1 if end else None)
 
             col_selection = self.columns[start:stop:step]
         else:
