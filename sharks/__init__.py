@@ -671,9 +671,9 @@ class DataFrame:
             values_shifted = np.roll(values, n)
             values = values - values_shifted
             if n >= 0:
-                values[:n] = np.NAN
+                values[:n] = np.nan
             else:
-                values[n:] = np.NAN
+                values[n:] = np.nan
             return values
         return self._non_agg(func)
 
@@ -695,9 +695,9 @@ class DataFrame:
             values_shifted = np.roll(values, n)
             values = values - values_shifted
             if n >= 0:
-                values[:n] = np.NAN
+                values[:n] = np.nan
             else:
-                values[n:] = np.NAN
+                values[n:] = np.nan
             return values / values_shifted
         return self._non_agg(func)
 
