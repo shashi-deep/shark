@@ -429,8 +429,12 @@ class DataFrame:
             kind = values.dtype.kind
             if kind == 'O':
                 new_data[col] = values == None
-            else:
+            elif kind in 'mM':
+                new_data[col] = np.isnat(values)
+            elif kind in 'fc':
                 new_data[col] = np.isnan(values)
+            else:
+                new_data[col] = np.zeros(len(values), dtype=bool)
         return DataFrame(new_data)
 
     def count(self):

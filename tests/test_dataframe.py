@@ -84,3 +84,8 @@ def test_lagged_changes():
 def test_strip_whitespace():
     frame = DataFrame({"label": np.array(["  A  "])})
     assert frame.str.strip("label").values.item() == "A"
+
+
+def test_encoded_strings_can_be_counted():
+    frame = DataFrame({"x": np.array(["abc"])})
+    assert frame.str.encode("x").count().values.item() == 1
