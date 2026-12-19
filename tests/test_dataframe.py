@@ -37,3 +37,12 @@ def test_zero_seed_is_repeatable():
     frame = DataFrame({"x": np.arange(25)})
     assert frame.sample(8, seed=0).values.tolist() == frame.sample(8, seed=0).values.tolist()
 
+
+def test_csv(tmp_path):
+    path = tmp_path / "input.csv"
+    path.write_text('label,x\n"a,b",2\n', encoding="utf-8-sig")
+    assert read_csv(path).values.tolist() == [["a,b", 2]]
+    path.write_text("x,y\n1\n")
+    with pytest.raises(ValueError, match="line 2"):
+        read_csv(path)
+

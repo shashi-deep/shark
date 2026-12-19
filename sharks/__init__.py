@@ -1088,15 +1088,20 @@ def read_csv(fn):
     -------
     A DataFrame
     """
-    from collections import defaultdict
-    values = defaultdict(list)
-    with open(fn) as f:
-        header = f.readline()
-        column_names = header.strip('\n').split(',')
-        for line in f:
-            vals = line.strip('\n').split(',')
-            for val, name in zip(vals, column_names):
-                values[name].append(val)
+    import csv
+    with open(fn, encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream)
+        names = next(reader, [])
+        if len(set(names)) != len(names):
+            raise ValueError("CSV column names must be unique")
+        values = {name: [] for name in names}
+        for row in reader:
+            if not row:
+                continue
+            if len(row) != len(names):
+                raise ValueError(f"Unexpected field count at CSV line {reader.line_num}")
+            for name, value in zip(names, row):
+                values[name].append(value)
     new_data = {}
     for col, vals in values.items():
         try:
