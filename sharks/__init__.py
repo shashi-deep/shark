@@ -1074,7 +1074,9 @@ def read_csv(fn):
     A DataFrame
     """
     import csv
-    with open(fn, encoding="utf-8-sig", newline="") as stream:
+    from contextlib import nullcontext
+    source = nullcontext(fn) if hasattr(fn, "read") else open(fn, encoding="utf-8-sig", newline="")
+    with source as stream:
         reader = csv.reader(stream)
         names = next(reader, [])
         if len(set(names)) != len(names):

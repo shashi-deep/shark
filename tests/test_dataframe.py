@@ -111,3 +111,10 @@ def test_numpy_scalar_positions():
 def test_reverse_named_slice():
     frame = DataFrame({name: np.arange(2) for name in "abc"})
     assert frame[:, "c":"a":-1].columns == ["c", "b", "a"]
+
+
+def test_csv_text_stream_stays_open():
+    from io import StringIO
+    source = StringIO("x,y\n1,3\n")
+    assert read_csv(source).values.tolist() == [[1, 3]]
+    assert not source.closed
