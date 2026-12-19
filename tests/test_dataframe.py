@@ -1,0 +1,75 @@
+import numpy as np
+import pytest
+from sharks import DataFrame, read_csv
+
+
+def test_values_keep_feature_order():
+    frame = DataFrame({"b": np.array([3, 4]), "a": np.array([1, 2])})
+    assert frame.values.tolist() == [[3, 1], [4, 2]]
+
+
+def test_empty_frame_dimensions():
+    frame = DataFrame({})
+    assert frame.shape == frame.values.shape == (0, 0)
+
+
+def test_tail_zero():
+    frame = DataFrame({"a": np.arange(3)})
+    assert frame.tail(0).shape == (0, 1)
+    assert frame.tail(2).values.tolist() == [[1], [2]]
+
+
+def test_copy_isolates_string_columns():
+    frame = DataFrame({"label": np.array(["a", "b"])})
+    clone = frame.copy()
+    frame._data["label"][0] = "updated"
+    assert clone.values[0, 0] == "a"
+
+
+def test_sample_size():
+    frame = DataFrame({"x": np.arange(5)})
+    assert frame.sample().shape == (1, 1)
+    with pytest.raises(ValueError):
+        frame.sample(n=2, frac=.2)
+
+
+def test_zero_seed_is_repeatable():
+    frame = DataFrame({"x": np.arange(25)})
+    assert frame.sample(8, seed=0).values.tolist() == frame.sample(8, seed=0).values.tolist()
+
+
+def test_csv(tmp_path):
+    path = tmp_path / "input.csv"
+    path.write_text('label,x\n"a,b",2\n', encoding="utf-8-sig")
+    assert read_csv(path).values.tolist() == [["a,b", 2]]
+    path.write_text("x,y\n1\n")
+    with pytest.raises(ValueError, match="line 2"):
+        read_csv(path)
+
+
+def test_unsigned_dtype():
+    frame = DataFrame({"id": np.array([1], dtype="uint32")})
+    assert frame.dtypes.values.tolist() == [["id", "uint32"]]
+
+
+def test_feature_matrix():
+    frame = DataFrame({"a": np.arange(3), "b": np.arange(3, 6), "tag": np.array(list("abc"))})
+    assert frame.to_features(["b", "a"]).tolist() == [[3, 0], [4, 1], [5, 2]]
+    with pytest.raises(TypeError, match="tag"):
+        frame.to_features(["tag"])
+
+
+
+def test_notebook_display_escapes_labels_and_data():
+    frame = DataFrame({"A&B": np.array(["x < y"] * 21)})
+    html = frame._repr_html_()
+    assert "A&amp;B" in html
+    assert html.count("x &lt; y") == 20
+    assert "<td>...</td>" in html
+
+
+def test_rename_preserves_columns_on_collision():
+    frame = DataFrame({"x": np.arange(2), "y": np.arange(2)})
+    with pytest.raises(ValueError, match="unique"):
+        frame.rename({"x": "y"})
+    assert frame.columns == ["x", "y"]

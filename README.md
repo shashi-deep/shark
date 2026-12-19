@@ -1,10 +1,29 @@
-# Data Analysis Library Sharks    -  [![Downloads](https://pepy.tech/badge/sharks)](https://pepy.tech/project/sharks)
+# Sharks
 
-This repository contains a detailed note of a new data analysis library Sharks.
+Sharks is a small Python library for working with tabular data. Each column is a NumPy array. Read a CSV, select rows and columns, summarize measurements, and prepare a numeric feature matrix for a machine-learning model.
 
+## Install
 
+Install the published package with `python -m pip install sharks`. To try the development features below, run `python -m pip install .` from a checkout of this repository. The feature-matrix example requires the development version.
 
+## From measurements to model inputs
 
+```python
+import numpy as np
+from sharks import DataFrame
+
+measurements = DataFrame({
+    "height": np.array([1.65, 1.82, 1.73]),
+    "weight": np.array([62, 81, 70]),
+    "group": np.array(["A", "B", "A"]),
+})
+features = measurements.to_features(["height", "weight"])
+assert features.shape == (3, 2)
+```
+
+Each row is one observation. The feature list sets the matrix column order. Select numeric columns explicitly and handle missing values before passing the matrix to an estimator. For CSV input, call `sharks.read_csv(path)` and select features in the same way.
+
+## DataFrame reference
 ## Objectives
 
 Sharks :
@@ -250,4 +269,3 @@ This method will sort the rows of the DataFrame by one or more columns. Allow th
 ### 35. Reading simple CSVs
 
 The `read_csv` function, will read in simple comma-separated value files (CSVs) and return a DataFrame.
-
