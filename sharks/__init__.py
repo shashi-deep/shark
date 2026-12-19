@@ -848,8 +848,10 @@ class DataFrame:
         -------
         A DataFrame
         """
-        if seed:
-            np.random.seed(seed)
+        if n is None and frac is None:
+            n = 1
+        if n is not None and frac is not None:
+            raise ValueError('Specify either n or frac')
         if frac is not None:
             if frac <= 0:
                 raise ValueError('`frac` must be positive')

@@ -25,3 +25,10 @@ def test_copy_isolates_string_columns():
     frame._data["label"][0] = "updated"
     assert clone.values[0, 0] == "a"
 
+
+def test_sample_size():
+    frame = DataFrame({"x": np.arange(5)})
+    assert frame.sample().shape == (1, 1)
+    with pytest.raises(ValueError):
+        frame.sample(n=2, frac=.2)
+
