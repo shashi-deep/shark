@@ -51,3 +51,10 @@ def test_unsigned_dtype():
     frame = DataFrame({"id": np.array([1], dtype="uint32")})
     assert frame.dtypes.values.tolist() == [["id", "uint32"]]
 
+
+def test_feature_matrix():
+    frame = DataFrame({"a": np.arange(3), "b": np.arange(3, 6), "tag": np.array(list("abc"))})
+    assert frame.to_features(["b", "a"]).tolist() == [[3, 0], [4, 1], [5, 2]]
+    with pytest.raises(TypeError, match="tag"):
+        frame.to_features(["tag"])
+
