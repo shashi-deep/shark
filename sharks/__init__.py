@@ -859,7 +859,8 @@ class DataFrame:
         if n is not None:
             if not isinstance(n, int):
                 raise TypeError('`n` must be an int')
-            rows = np.random.choice(np.arange(len(self)), size=n, replace=replace).tolist()
+            rng = np.random.default_rng(seed)
+            rows = rng.choice(len(self), size=n, replace=replace).tolist()
         return self[rows, :]
 
     def pivot_table(self, rows=None, columns=None, values=None, aggfunc=None):

@@ -32,3 +32,8 @@ def test_sample_size():
     with pytest.raises(ValueError):
         frame.sample(n=2, frac=.2)
 
+
+def test_zero_seed_is_repeatable():
+    frame = DataFrame({"x": np.arange(25)})
+    assert frame.sample(8, seed=0).values.tolist() == frame.sample(8, seed=0).values.tolist()
+
