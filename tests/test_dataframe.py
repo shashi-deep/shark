@@ -89,3 +89,8 @@ def test_strip_whitespace():
 def test_encoded_strings_can_be_counted():
     frame = DataFrame({"x": np.array(["abc"])})
     assert frame.str.encode("x").count().values.item() == 1
+
+
+def test_object_missing_values():
+    frame = DataFrame({"x": np.array(["ok", np.nan, None], dtype=object)})
+    assert frame.isna().values[:, 0].tolist() == [False, True, True]

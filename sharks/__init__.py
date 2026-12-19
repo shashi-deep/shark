@@ -428,7 +428,10 @@ class DataFrame:
         for col, values in self._data.items():
             kind = values.dtype.kind
             if kind == 'O':
-                new_data[col] = values == None
+                new_data[col] = np.fromiter(
+                    (v is None or isinstance(v, (float, np.floating)) and np.isnan(v)
+                     for v in values), dtype=bool, count=len(values)
+                )
             elif kind in 'mM':
                 new_data[col] = np.isnat(values)
             elif kind in 'fc':
